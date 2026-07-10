@@ -4,7 +4,10 @@ name = "mira"
 version = "0.1.0"
 description = "Mira v2 monorepo — AI cognitive companion for Ray-Ban Meta glasses"
 requires-python = ">=3.12"
-dependencies = ["mira-api"]
+dependencies = [
+    "asyncpg>=0.31.0",
+    "mira-api",
+]
 
 [tool.uv]
 package = false

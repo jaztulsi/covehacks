@@ -16,11 +16,9 @@ from contracts.cards import FamilyMember, LifeEvent, Medication, PatientCard, Ro
 from mira.config import Settings
 from mira.db import create_engine, create_session_factory
 from mira.patients.models import PatientRecord
-from mira.patients.repository import (
-    InMemoryPatientMemoryRepository,
-    PatientMemoryRepository,
-    SqlPatientMemoryRepository,
-)
+from mira.patients.memory import InMemoryPatientMemoryRepository
+from mira.patients.repository import PatientMemoryRepository
+from mira.patients.sql import SqlPatientMemoryRepository
 from mira.patients.service import PatientMemoryService
 from mira.planner.agent import Planner
 from mira.planner.context import ContextEngine
