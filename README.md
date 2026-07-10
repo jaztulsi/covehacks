@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mira v2
 
-## Getting Started
+AI cognitive companion for Ray-Ban Meta glasses. Helps people with Alzheimer's maintain independence.
 
-First, run the development server:
+Full design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Layout
+
+```
+apps/api/            FastAPI modular monolith (the only DB writer)
+apps/dashboard/      Next.js caregiver UI — UI only, no business logic
+apps/companion/      Phone app: glasses <-> backend bridge
+pipelines/           Modal GPU jobs: mapping / perception / localization
+packages/contracts/  Pydantic-first shared contracts (TypeScript generated)
+supabase/migrations/ Database schema
+infra/               Deploy configs
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Quickstart
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Requires [uv](https://docs.astral.sh/uv/) and Python 3.12+.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+uv sync
+uv run uvicorn mira.main:app --reload
+curl localhost:8000/health   # {"status":"ok"}
+```
 
-## Learn More
+## Development
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+make dev        # run the API with reload
+make test       # pytest
+make lint       # ruff + black --check
+make fmt        # autofix
+make typecheck  # mypy
+make check      # all of the above
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Install git hooks once: `uv run pre-commit install`.

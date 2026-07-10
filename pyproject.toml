@@ -1,0 +1,52 @@
+# Workspace root — not a package itself; `uv sync` here installs every member.
+[project]
+name = "mira"
+version = "0.1.0"
+description = "Mira v2 monorepo — AI cognitive companion for Ray-Ban Meta glasses"
+requires-python = ">=3.12"
+dependencies = ["mira-api"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["apps/api", "packages/contracts"]
+
+[tool.uv.sources]
+mira-api = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "httpx>=0.27",
+    "ruff>=0.8",
+    "black>=24.10",
+    "mypy>=1.13",
+    "pre-commit>=4.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["apps/api/src", "packages/contracts/src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+files = ["apps/api/src", "apps/api/tests", "packages/contracts/src", "pipelines"]
+
+[[tool.mypy.overrides]]
+# optional [vision] extra: lazily imported, not installed in the base env
+module = ["transformers.*", "torch.*", "PIL.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["apps/api/tests"]
