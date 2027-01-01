@@ -3,8 +3,8 @@ import asyncio
 import pytest
 
 from contracts.cards import FamilyMember, LifeEvent, Medication, PatientCard, Routine
+from mira.patients.memory import InMemoryPatientMemoryRepository
 from mira.patients.models import PatientRecord
-from mira.patients.repository import InMemoryPatientMemoryRepository
 from mira.patients.service import PatientMemoryService
 
 

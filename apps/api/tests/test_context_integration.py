@@ -8,8 +8,8 @@ from google import genai
 from google.genai import types
 
 from contracts.cards import FamilyMember, PatientCard, Routine
+from mira.patients.memory import InMemoryPatientMemoryRepository
 from mira.patients.models import PatientRecord
-from mira.patients.repository import InMemoryPatientMemoryRepository
 from mira.patients.service import PatientMemoryService
 from mira.planner.agent import Planner
 from mira.planner.context import ContextEngine
